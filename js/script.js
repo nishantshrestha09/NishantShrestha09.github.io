@@ -23,6 +23,15 @@ const CONFIG = {
 };
 const $ = s => document.querySelector(s);
 
+/* --- Toast notification --- */
+let toastTimer;
+function showToast(msg){
+  const t = $("#toast"); if (!t) return;
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
 /* --- Emergency medical fields (only filled if configured) --- */
 if (CONFIG.bloodGroup)          $("#bloodGroup").textContent = CONFIG.bloodGroup;
 if (CONFIG.medicalConditions)   $("#medConditions").textContent = CONFIG.medicalConditions;
@@ -65,6 +74,8 @@ let ri = 0, ci = roles[0].length, deleting = false;
 /* --- Reveal on scroll + counters + skill bars --- */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
+  const sibs = e.target.parentElement ? [...e.target.parentElement.children].filter(c => c.classList.contains("reveal")) : [];
+  if (sibs.length > 1) e.target.style.transitionDelay = Math.min(sibs.indexOf(e.target) * 70, 350) + "ms";
   e.target.classList.add("visible");
   e.target.querySelectorAll(".count").forEach(runCounter);
   e.target.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%");
@@ -83,7 +94,7 @@ function renderProjects(filter = "all"){
   grid.innerHTML = window.PROJECTS
     .filter(p => filter === "all" || p.category === filter)
     .map((p, i) => `
-    <article class="project-card" data-idx="${window.PROJECTS.indexOf(p)}" tabindex="0" role="button" aria-label="View ${p.name}">
+    <article class="project-card" style="animation-delay:${i * 70}ms" data-idx="${window.PROJECTS.indexOf(p)}" tabindex="0" role="button" aria-label="View ${p.name}">
       <img src="${p.image}" alt="${p.name}" loading="lazy">
       <div class="pc-body">
         <span class="pc-cat">${p.category}</span>
@@ -144,13 +155,14 @@ $("#saveContactBtn").addEventListener("click", () => {
   a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard" }));
   a.download = "Nishant-Shrestha.vcf"; a.click();
   URL.revokeObjectURL(a.href);
+  showToast("💾 Contact saved!");
 });
 
 /* --- Share --- */
 $("#shareBtn").addEventListener("click", async () => {
   const data = { title: "Nishant Shrestha — Robotics Innovator", text: "NFC digital identity of Nishant Shrestha, Robotics Innovator from Biratnagar, Nepal", url: location.href };
   if (navigator.share) { try { await navigator.share(data); } catch {} }
-  else { const btn = $("#shareBtn"), orig = btn.innerHTML; await navigator.clipboard.writeText(location.href); btn.textContent = "✅ Link copied!"; setTimeout(() => btn.innerHTML = orig, 2000); }
+  else { const btn = $("#shareBtn"), orig = btn.innerHTML; await navigator.clipboard.writeText(location.href); btn.textContent = "✅ Link copied!"; showToast("🔗 Link copied!"); setTimeout(() => btn.innerHTML = orig, 2000); }
 });
 
 /* --- Contact form → mailto (no backend needed) --- */
@@ -186,4 +198,29 @@ $("#year").textContent = new Date().getFullYear();
     if (Math.abs(dx) > 42) go(idx + (dx < 0 ? 1 : -1));
     startX = null;
   }, { passive: true });
+})();
+
+/* --- Scroll progress bar + back-to-top --- */
+(function scrollFx(){
+  const bar = $("#scrollProgress"), backTop = $("#backTop");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  addEventListener("scroll", () => {
+    const d = document.documentElement, max = d.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    backTop.classList.toggle("show", scrollY > 600);
+  }, { passive: true });
+  backTop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+})();
+
+/* --- Bottom-nav scrollspy (highlight current section tab) --- */
+(function scrollSpy(){
+  const links = [...document.querySelectorAll(".bottom-nav a")];
+  if (!links.length) return;
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-40% 0px -55% 0px" });
+  ["home", "bike", "emergency", "projects", "contact"].forEach(id => {
+    const s = document.getElementById(id); if (s) spy.observe(s);
+  });
 })();

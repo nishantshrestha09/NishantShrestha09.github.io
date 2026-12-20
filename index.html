@@ -19,6 +19,8 @@
 </head>
 <body>
 
+<div id="scrollProgress" aria-hidden="true"></div>
+
 <!-- ===== NAV ===== -->
 <header class="nav" id="topnav">
   <a class="logo" href="#home"><span class="logo-box">NS</span><span class="logo-text">NISHANT<small>SHRESTHA</small></span></a>
@@ -65,6 +67,12 @@
     </div>
   </div>
 </section>
+
+<!-- Marquee ticker -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>ROBOTICS ✦ ARTIFICIAL INTELLIGENCE ✦ ELECTRONICS ✦ IoT ✦ EMBEDDED SYSTEMS ✦ INVENTOR ✦ AI ELECTRIC BIKE ✦&nbsp;</span>
+  <span>ROBOTICS ✦ ARTIFICIAL INTELLIGENCE ✦ ELECTRONICS ✦ IoT ✦ EMBEDDED SYSTEMS ✦ INVENTOR ✦ AI ELECTRIC BIKE ✦&nbsp;</span>
+</div></div>
 
 <!-- ===== 2. ABOUT ===== -->
 <section id="about"><div class="container">
@@ -285,9 +293,12 @@
   </div>
 </div></section>
 
+<button id="backTop" type="button" aria-label="Back to top">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
 <!-- Mobile sticky bottom navigation -->
 <nav class="bottom-nav" aria-label="Quick navigation">
-  <a href="#home"><span class="bn-icon">🏠</span><span>Home</span></a>
+  <a href="#home" class="active"><span class="bn-icon">🏠</span><span>Home</span></a>
   <a href="#bike"><span class="bn-icon">⚡</span><span>AI Bike</span></a>
   <a href="#emergency" class="bn-emergency"><span class="bn-icon">🚨</span><span>Emergency</span></a>
   <a href="#projects"><span class="bn-icon">🚀</span><span>Projects</span></a>
