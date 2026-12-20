@@ -476,6 +476,12 @@ html[data-theme="emerald"]{--blue:#34d399;--blue2:#059669}
 .emergency-card{animation:emGlow 3.2s ease-in-out infinite}
 @keyframes emGlow{50%{box-shadow:0 0 60px rgba(255,71,87,.32)}}
 
+/* real bike photo close-up crops for carousel slides 2-3 (clipped per slide) */
+.bc-slide{flex:0 0 100%;height:100%;overflow:hidden}
+.bc-slide img{width:100%;height:100%;object-fit:cover}
+.crop-motor{object-position:63% 60%;transform:scale(1.75)}
+.crop-front{object-position:30% 36%;transform:scale(1.55)}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}

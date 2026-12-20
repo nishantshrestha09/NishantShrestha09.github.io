@@ -8,7 +8,7 @@ window.PROJECTS = [
   {
     name: "AI Electric Bike",
     category: "ai",
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1200&auto=format&fit=crop",
+    image: "images/bikee-opt.jpg",
     desc: "NFC-ring authenticated intelligent electric bike — the flagship project of this portfolio.",
     problem: "Conventional bikes rely on physical keys that can be lost or copied, and give the rider no intelligent assistance or data about the vehicle.",
     mechanism: "ESP32/Arduino controller reads the rider's NFC ring for authentication, drives the BLDC motor via a motor controller, monitors battery via BMS, and runs AI features for rider/vehicle intelligence.",
@@ -105,8 +105,9 @@ window.PROJECTS = [
 
 /* Gallery images — replace URLs with your own photos in assets/ */
 window.GALLERY = [
+  ["images/bikee-opt.jpg","AI Electric Bike — my build"],
+  ["images/me.jpeg","Nishant Shrestha — the inventor"],
   ["https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=900&auto=format&fit=crop","AI Companion Robot"],
-  ["https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=900&auto=format&fit=crop","AI Electric Bike"],
   ["https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=900&auto=format&fit=crop","Circuit & Electronics"],
   ["https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=900&auto=format&fit=crop","Engineering Work"],
   ["https://images.unsplash.com/photo-1535378917042-10a22c95931a?q=80&w=900&auto=format&fit=crop","Robotics Build"],

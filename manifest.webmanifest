@@ -8,6 +8,7 @@
   "background_color": "#040814",
   "theme_color": "#040814",
   "icons": [
-    { "src": "assets/profile.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "assets/profile.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "images/me.jpeg", "sizes": "323x462", "type": "image/jpeg", "purpose": "any" }
   ]
 }

@@ -20,7 +20,8 @@ electric blue, glassmorphism, scroll animations.
 
 | What | Where |
 |---|---|
-| Photo | Replace `assets/profile.svg` — drop your real photo as `assets/profile.jpg` and change `src="assets/profile.svg"` → `profile.jpg` in `index.html` (hero + emergency, 2 places) |
+| Photo | Real photo lives at `images/me.jpeg` — used in hero, emergency card & gallery. Replace that file to update everywhere |
+| Bike photo | `images/bikee.jpg` (original) + `images/bikee-opt.jpg` (1200w web copy) — used in carousel, project card & gallery. Re-run optimize after replacing the original |
 | Projects | Add/edit entries in `js/projects.js` (`window.PROJECTS`) |
 | Gallery photos | `window.GALLERY` in `js/projects.js` |
 | Social links | `CONFIG.socials` in `js/script.js` — currently `#` placeholders except GitHub |
