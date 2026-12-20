@@ -103,15 +103,4 @@ window.PROJECTS = [
   }
 ];
 
-/* Gallery images — replace URLs with your own photos in assets/ */
-window.GALLERY = [
-  ["images/bikee-opt.jpg","AI Electric Bike — my build"],
-  ["images/me.jpeg","Nishant Shrestha — the inventor"],
-  ["https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=900&auto=format&fit=crop","AI Companion Robot"],
-  ["https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=900&auto=format&fit=crop","Circuit & Electronics"],
-  ["https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=900&auto=format&fit=crop","Engineering Work"],
-  ["https://images.unsplash.com/photo-1535378917042-10a22c95931a?q=80&w=900&auto=format&fit=crop","Robotics Build"],
-  ["https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=900&auto=format&fit=crop","Prototyping & Research"],
-  ["https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=900&auto=format&fit=crop","Maker Workspace"],
-  ["https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=900&auto=format&fit=crop","Smart Agriculture"]
-];
+/* Gallery section removed — real photos live in the Featured Bike carousel & Project Library cards. */

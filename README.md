@@ -9,7 +9,7 @@ his **NFC Ring**. Also serves as emergency information profile.
 ## Sections
 Hero (NFC identity + Save Contact vCard + Share) • About • Innovation Journey •
 Featured AI Electric Bike • Project Library (filter + detail modal) • R&D •
-Technical Skills • Instructor & Workshops • Achievements • Gallery • Socials •
+Technical Skills • Instructor & Workshops • Achievements • Socials •
 Emergency Profile • Contact
 
 ## Tech
@@ -20,10 +20,9 @@ electric blue, glassmorphism, scroll animations.
 
 | What | Where |
 |---|---|
-| Photo | Real photo lives at `images/me.jpeg` — used in hero, emergency card & gallery. Replace that file to update everywhere |
-| Bike photo | `images/bikee.jpg` (original) + `images/bikee-opt.jpg` (1200w web copy) — used in carousel, project card & gallery. Re-run optimize after replacing the original |
+| Photo | Real photo lives at `images/me.jpeg` — used in hero & emergency card. Replace that file to update everywhere |
+| Bike photo | `images/bikee.jpg` (original) + `images/bikee-opt.jpg` (1200w web copy) — used in carousel & project card. Re-run optimize after replacing the original |
 | Projects | Add/edit entries in `js/projects.js` (`window.PROJECTS`) |
-| Gallery photos | `window.GALLERY` in `js/projects.js` |
 | Social links | `CONFIG.socials` in `js/script.js` — currently `#` placeholders except GitHub |
 | Emergency contact / medical info | `CONFIG.emergencyPhone`, `bloodGroup`, `allergies`, etc. in `js/script.js`. Number stays hidden until tapped. ⚠️ Anything committed to GitHub is public — only add a number you are OK sharing |
 | Email | `CONFIG.email` in `js/script.js` + mailto in `index.html` |

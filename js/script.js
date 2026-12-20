@@ -132,10 +132,6 @@ $("#filters").addEventListener("click", e => {
 $("#modalClose").addEventListener("click", () => modal.close());
 modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
 
-/* --- Gallery --- */
-$("#galleryGrid").innerHTML = window.GALLERY
-  .map(([src, label]) => `<img src="${src}" alt="${label}" loading="lazy" title="${label}">`).join("");
-
 /* --- Nav: mobile menu + shadow on scroll --- */
 $("#navToggle").addEventListener("click", () => {
   const open = $("#navLinks").classList.toggle("open");
@@ -289,4 +285,12 @@ $("#year").textContent = new Date().getFullYear();
     startY = null;
   });
   dlg.addEventListener("close", () => { dlg.style.transform = ""; dlg.style.transition = ""; });
+})();
+
+/* --- Live Biratnagar (Asia/Kathmandu) clock --- */
+(function npClock(){
+  const el = $("#npTime"); if (!el) return;
+  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kathmandu", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const tick = () => { el.textContent = fmt.format(new Date()) + " NPT"; };
+  tick(); setInterval(tick, 1000);
 })();
