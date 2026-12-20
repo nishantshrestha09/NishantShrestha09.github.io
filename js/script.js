@@ -224,3 +224,69 @@ $("#year").textContent = new Date().getFullYear();
     const s = document.getElementById(id); if (s) spy.observe(s);
   });
 })();
+
+/* --- Accent theme switcher (persisted) --- */
+(function themeInit(){
+  const saved = document.documentElement.dataset.theme || "blue";
+  document.querySelectorAll(".tdot").forEach(d => d.classList.toggle("active", d.dataset.themeSet === saved));
+  document.querySelector(".theme-dots")?.addEventListener("click", e => {
+    const btn = e.target.closest(".tdot"); if (!btn) return;
+    const t = btn.dataset.themeSet;
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem("ns-theme", t); } catch {}
+    document.querySelectorAll(".tdot").forEach(d => d.classList.toggle("active", d === btn));
+    showToast("🎨 Theme: " + t[0].toUpperCase() + t.slice(1));
+  });
+})();
+
+/* --- Touch ripple + haptic buzz on buttons --- */
+(function rippleFx(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener("pointerdown", e => {
+    try { navigator.vibrate && navigator.vibrate(8); } catch {}
+    const b = e.target.closest(".action-btn,.btn"); if (!b) return;
+    const r = b.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2;
+    const s = document.createElement("span"); s.className = "ripple";
+    s.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left}px;top:${e.clientY - r.top}px`;
+    b.appendChild(s); setTimeout(() => s.remove(), 600);
+  });
+})();
+
+/* --- Photo tap: spark burst --- */
+(function sparkFx(){
+  const ring = $("#photoRing"); if (!ring) return;
+  const burst = () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const colors = ["#00cfff", "#7c5cff", "#ffd166", "#3ddc97"];
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement("span"); s.className = "spark";
+      const a = (Math.PI * 2 * i) / 16 + Math.random() * .5, d = 70 + Math.random() * 60;
+      s.style.setProperty("--tx", Math.cos(a) * d + "px");
+      s.style.setProperty("--ty", Math.sin(a) * d + "px");
+      s.style.background = colors[i % colors.length];
+      ring.appendChild(s); setTimeout(() => s.remove(), 900);
+    }
+    try { navigator.vibrate && navigator.vibrate([12, 40, 12]); } catch {}
+  };
+  ring.addEventListener("click", burst);
+  ring.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); burst(); } });
+})();
+
+/* --- Bottom-sheet modal: swipe down to close --- */
+(function modalSwipe(){
+  const dlg = $("#projectModal"); if (!dlg) return;
+  let startY = null, dy = 0;
+  dlg.addEventListener("touchstart", e => { startY = e.touches[0].clientY; dy = 0; dlg.style.transition = "none"; }, { passive: true });
+  dlg.addEventListener("touchmove", e => {
+    if (startY === null || dlg.scrollTop > 0) return;
+    dy = e.touches[0].clientY - startY;
+    if (dy > 0) dlg.style.transform = `translateY(${dy * .55}px)`;
+  }, { passive: true });
+  dlg.addEventListener("touchend", () => {
+    dlg.style.transition = "transform .25s ease";
+    if (dy > 110) dlg.close();
+    dlg.style.transform = "";
+    startY = null;
+  });
+  dlg.addEventListener("close", () => { dlg.style.transform = ""; dlg.style.transition = ""; });
+})();

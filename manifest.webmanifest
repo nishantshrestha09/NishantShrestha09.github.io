@@ -1,0 +1,13 @@
+{
+  "name": "Nishant Shrestha — NFC Digital Identity",
+  "short_name": "Nishant",
+  "description": "Robotics Innovator & Inventor from Biratnagar, Nepal. AI Electric Bike, robotics projects and emergency profile.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#040814",
+  "theme_color": "#040814",
+  "icons": [
+    { "src": "assets/profile.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
