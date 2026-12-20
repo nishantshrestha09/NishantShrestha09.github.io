@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Nishant Shrestha — Robotics Innovator & Inventor | Biratnagar, Nepal</title>
 <meta name="description" content="NFC-linked digital identity and innovation portfolio of Nishant Shrestha — Robotics Instructor, Inventor and Electronics Enthusiast from Biratnagar, Nepal. AI Electric Bike, Nepali Kanchha V5 AI Robot, IoT research.">
 <meta name="author" content="Nishant Shrestha">
@@ -33,40 +33,37 @@
 <!-- ===== 1. HERO ===== -->
 <section class="hero" id="home">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="container hero-grid">
-    <div class="hero-text reveal">
-      <span class="badge">📶 NFC Ring Connected &nbsp;•&nbsp; Digital Identity</span>
-      <h1>NISHANT<br><span class="grad">SHRESTHA</span></h1>
-      <p class="role-line">I'm a <span id="typed" class="typed">Robotics Innovator</span><span class="cursor">|</span></p>
-      <p class="hero-sub">Young inventor from <strong>Biratnagar, Nepal</strong> building intelligent machines — AI robots, electric vehicles, IoT systems and embedded technology that solve real problems.</p>
-      <div class="hero-btns">
-        <a href="#bike" class="btn btn-primary">⚡ Featured: AI Electric Bike</a>
-        <a href="#emergency" class="btn btn-emergency">🚨 Emergency Profile</a>
+  <div class="container">
+    <div class="id-card reveal">
+      <div class="id-top">
+        <span class="badge">📶 NFC Ring Connected</span>
+        <span class="id-verified">✓ Digital Identity</span>
       </div>
-      <div class="hero-btns ghost-row">
-        <button class="btn btn-ghost" id="saveContactBtn" type="button">💾 Save Contact (vCard)</button>
-        <button class="btn btn-ghost" id="shareBtn" type="button">🔗 Share Profile</button>
+      <div class="photo-ring">
+        <!-- PHOTO: replace assets/profile.svg with your real photo named profile.jpg, then update src -->
+        <img src="assets/profile.svg" alt="Nishant Shrestha" id="profilePhoto" decoding="async">
+        <span class="ring-dot"></span>
       </div>
+      <h1>Nishant <span class="grad">Shrestha</span></h1>
+      <p class="role-line"><span id="typed" class="typed">Robotics Innovator</span><span class="cursor">|</span></p>
+      <p class="hero-sub">I build intelligent machines — AI robots, electric vehicles and connected systems that solve real problems.</p>
+      <p class="hero-loc">📍 Biratnagar, Nepal &nbsp;•&nbsp; 🤖 Robotics Instructor</p>
+      <div class="action-grid">
+        <button class="action-btn primary" id="saveContactBtn" type="button"><span class="ab-icon">💾</span><span>Save Contact<small>Add to phone</small></span></button>
+        <button class="action-btn" id="shareBtn" type="button"><span class="ab-icon">🔗</span><span>Share Profile<small>Send link</small></span></button>
+        <a class="action-btn" href="#projects"><span class="ab-icon">🚀</span><span>View Projects<small>My innovations</small></span></a>
+        <a class="action-btn" href="#contact"><span class="ab-icon">✉️</span><span>Contact Me<small>Get in touch</small></span></a>
+      </div>
+      <a class="emergency-strip" href="#emergency">🚨&nbsp; Emergency Profile <small>— essential info if I need help</small></a>
       <div class="stats">
         <div><strong><span class="count" data-count="30">0</span>+</strong><span>Projects Built</span></div>
         <div><strong><span class="count" data-count="8">0</span>+</strong><span>Tech Domains</span></div>
-        <div><strong><span class="count" data-count="18">0</span></strong><span>Years of Innovation</span></div>
+        <div><strong><span class="count" data-count="18">0</span></strong><span>Years Young</span></div>
       </div>
-    </div>
-    <div class="hero-photo reveal">
-      <div class="photo-ring">
-        <!-- PHOTO: replace assets/profile.svg with your real photo named profile.jpg, then update src -->
-        <img src="assets/profile.svg" alt="Nishant Shrestha" id="profilePhoto">
-        <span class="ring-dot"></span>
-      </div>
-      <div class="glass-card mini-id">
-        <h3>Nishant Shrestha</h3>
-        <p>🤖 Robotics Instructor • Inventor<br>📍 Rampur, Biratnagar, Nepal</p>
-        <div class="mini-socials" id="heroSocials"></div>
-      </div>
+      <div class="mini-socials" id="heroSocials"></div>
+      <p class="featured-link">⚡ Featured now: <a href="#bike">AI Electric Bike →</a></p>
     </div>
   </div>
-  <a class="scroll-hint" href="#about" aria-label="Scroll down">⌄</a>
 </section>
 
 <!-- ===== 2. ABOUT ===== -->
@@ -110,8 +107,15 @@
 <section id="bike"><div class="container">
   <h2 class="section-title reveal">Featured: <span>AI Electric Bike</span></h2>
   <div class="featured reveal">
-    <div class="featured-media">
-      <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1400&auto=format&fit=crop" alt="AI Electric Bike project" loading="lazy">
+    <div class="featured-media bike-carousel" id="bikeCarousel">
+      <div class="bc-track">
+        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1200&auto=format&fit=crop" alt="AI Electric Bike project" loading="lazy" decoding="async">
+        <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=1200&auto=format&fit=crop" alt="Motorcycle engineering" loading="lazy" decoding="async">
+        <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=1200&auto=format&fit=crop" alt="Electric vehicle charging" loading="lazy" decoding="async">
+      </div>
+      <button class="bc-btn bc-prev" type="button" aria-label="Previous photo">‹</button>
+      <button class="bc-btn bc-next" type="button" aria-label="Next photo">›</button>
+      <div class="bc-dots" aria-hidden="true"></div>
       <span class="status-tag">⚙️ In Development • Event Build</span>
     </div>
     <div class="featured-body">
@@ -130,6 +134,10 @@
       <h4 class="sub-h">Future Improvements</h4>
       <p class="muted">Face / fingerprint backup • GPS tracking • Mobile app dashboard • Regenerative braking • Anti-theft AI alerts</p>
       <p class="muted small">🎓 Preparing to represent <strong>Shikshadeep College</strong> at upcoming event.</p>
+      <div class="hero-btns" style="margin-top:18px">
+        <a class="btn btn-primary" href="#projects">🔍 Explore All Projects</a>
+        <a class="btn btn-ghost" href="#gallery">📸 View Gallery</a>
+      </div>
     </div>
   </div>
 </div></section>
@@ -165,19 +173,24 @@
   <h2 class="section-title reveal">Technical <span>Skills</span></h2>
   <div class="skills-grid">
     <div class="glass-card reveal">
-      <h3>Core Engineering</h3>
-      <div class="skill-bar"><span>Robotics & Mechanisms</span><div class="bar"><i data-w="90"></i></div></div>
-      <div class="skill-bar"><span>Electronics & Circuit Design</span><div class="bar"><i data-w="88"></i></div></div>
-      <div class="skill-bar"><span>Embedded Systems (Arduino / ESP32)</span><div class="bar"><i data-w="85"></i></div></div>
-      <div class="skill-bar"><span>IoT & Sensor Networks</span><div class="bar"><i data-w="82"></i></div></div>
+      <h3>⚙️ Core Engineering</h3>
+      <ul class="skill-list">
+        <li><strong>Robotics &amp; Mechanisms</strong><small>Design, build &amp; test</small></li>
+        <li><strong>Electronics &amp; Circuit Design</strong><small>Schematics to soldered boards</small></li>
+        <li><strong>Embedded Systems</strong><small>Arduino • ESP32</small></li>
+        <li><strong>IoT &amp; Sensor Networks</strong><small>Sense, send, automate</small></li>
+      </ul>
+      <div class="chips"><span>PCB Design</span><span>Soldering &amp; Prototyping</span><span>Motor Control</span><span>NFC / RFID</span><span>Battery Systems</span></div>
     </div>
     <div class="glass-card reveal">
-      <h3>Software & AI</h3>
-      <div class="skill-bar"><span>Python</span><div class="bar"><i data-w="80"></i></div></div>
-      <div class="skill-bar"><span>C / C++ for Microcontrollers</span><div class="bar"><i data-w="83"></i></div></div>
-      <div class="skill-bar"><span>AI / Machine Learning</span><div class="bar"><i data-w="72"></i></div></div>
-      <div class="skill-bar"><span>Web (HTML • CSS • JavaScript)</span><div class="bar"><i data-w="75"></i></div></div>
-      <div class="chips" style="margin-top:14px"><span>PCB Design</span><span>Soldering & Prototyping</span><span>Motor Control</span><span>NFC / RFID</span><span>Battery Systems</span></div>
+      <h3>💻 Software &amp; AI</h3>
+      <ul class="skill-list">
+        <li><strong>Python</strong><small>AI, automation &amp; tools</small></li>
+        <li><strong>C / C++ for Microcontrollers</strong><small>Firmware for robots &amp; IoT</small></li>
+        <li><strong>AI / Machine Learning</strong><small>Applied in robotics projects</small></li>
+        <li><strong>Web Development</strong><small>HTML • CSS • JavaScript — this site</small></li>
+      </ul>
+      <div class="chips"><span>Git &amp; GitHub</span><span>Sensor Fusion</span><span>Voice / Vision AI</span></div>
     </div>
   </div>
 </div></section>
@@ -271,6 +284,15 @@
     </form>
   </div>
 </div></section>
+
+<!-- Mobile sticky bottom navigation -->
+<nav class="bottom-nav" aria-label="Quick navigation">
+  <a href="#home"><span class="bn-icon">🏠</span><span>Home</span></a>
+  <a href="#bike"><span class="bn-icon">⚡</span><span>AI Bike</span></a>
+  <a href="#emergency" class="bn-emergency"><span class="bn-icon">🚨</span><span>Emergency</span></a>
+  <a href="#projects"><span class="bn-icon">🚀</span><span>Projects</span></a>
+  <a href="#contact"><span class="bn-icon">✉️</span><span>Contact</span></a>
+</nav>
 
 <footer>
   <p>⚡ <strong>Nishant Shrestha</strong> • Robotics Innovator • Biratnagar, Nepal</p>

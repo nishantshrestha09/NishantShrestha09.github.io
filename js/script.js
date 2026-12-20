@@ -150,7 +150,7 @@ $("#saveContactBtn").addEventListener("click", () => {
 $("#shareBtn").addEventListener("click", async () => {
   const data = { title: "Nishant Shrestha — Robotics Innovator", text: "NFC digital identity of Nishant Shrestha, Robotics Innovator from Biratnagar, Nepal", url: location.href };
   if (navigator.share) { try { await navigator.share(data); } catch {} }
-  else { await navigator.clipboard.writeText(location.href); $("#shareBtn").textContent = "✅ Link copied!"; setTimeout(() => $("#shareBtn").textContent = "🔗 Share Profile", 2000); }
+  else { const btn = $("#shareBtn"), orig = btn.innerHTML; await navigator.clipboard.writeText(location.href); btn.textContent = "✅ Link copied!"; setTimeout(() => btn.innerHTML = orig, 2000); }
 });
 
 /* --- Contact form → mailto (no backend needed) --- */
@@ -162,3 +162,28 @@ $("#contactForm").addEventListener("submit", e => {
 });
 
 $("#year").textContent = new Date().getFullYear();
+
+/* --- AI Bike photo carousel (buttons + dots + swipe) --- */
+(function initBikeCarousel(){
+  const root = $("#bikeCarousel"); if (!root) return;
+  const track = root.querySelector(".bc-track");
+  const slides = track.children.length;
+  const dotsBox = root.querySelector(".bc-dots");
+  let idx = 0, startX = null;
+  dotsBox.innerHTML = Array.from({length: slides}, (_, i) => `<span class="${i === 0 ? "active" : ""}"></span>`).join("");
+  const dots = dotsBox.children;
+  function go(n){
+    idx = (n + slides) % slides;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    Array.from(dots).forEach((d, i) => d.classList.toggle("active", i === idx));
+  }
+  root.querySelector(".bc-prev").addEventListener("click", () => go(idx - 1));
+  root.querySelector(".bc-next").addEventListener("click", () => go(idx + 1));
+  root.addEventListener("touchstart", e => startX = e.touches[0].clientX, { passive: true });
+  root.addEventListener("touchend", e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 42) go(idx + (dx < 0 ? 1 : -1));
+    startX = null;
+  }, { passive: true });
+})();
