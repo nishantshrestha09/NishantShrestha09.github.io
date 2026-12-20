@@ -1,0 +1,164 @@
+/* ============================================================
+   CONFIG — Edit real links & emergency details here.
+   Links set to "#" show as placeholders until replaced.
+   ============================================================ */
+const CONFIG = {
+  email: "nishantshrestha300@gmail.com",
+  // ☎️ EMERGENCY: add a number like "+97798XXXXXXXX" to enable reveal.
+  // Leave "" to keep it hidden. NEVER commit a number you don't want public.
+  emergencyPhone: "",
+  bloodGroup: "",       // e.g. "B+"
+  medicalConditions: "",// e.g. "Asthma"
+  allergies: "",        // e.g. "Penicillin"
+  medication: "",       // e.g. "Inhaler (Blue)"
+  socials: {
+    github:    { label:"GitHub",    user:"@NishantShrestha09", url:"https://github.com/NishantShrestha09", icon:"🐙" },
+    facebook:  { label:"Facebook",  user:"Add your link", url:"#", icon:"📘" },
+    instagram: { label:"Instagram", user:"Add your link", url:"#", icon:"📷" },
+    whatsapp:  { label:"WhatsApp",  user:"Add your link", url:"#", icon:"💬" },
+    linkedin:  { label:"LinkedIn",  user:"Add your link", url:"#", icon:"💼" },
+    youtube:   { label:"YouTube",   user:"Add your link", url:"#", icon:"▶️" },
+    email:     { label:"Email",     user:"nishantshrestha300@gmail.com", url:"mailto:nishantshrestha300@gmail.com", icon:"✉️" }
+  }
+};
+const $ = s => document.querySelector(s);
+
+/* --- Emergency medical fields (only filled if configured) --- */
+if (CONFIG.bloodGroup)          $("#bloodGroup").textContent = CONFIG.bloodGroup;
+if (CONFIG.medicalConditions)   $("#medConditions").textContent = CONFIG.medicalConditions;
+if (CONFIG.allergies)           $("#allergies").textContent = CONFIG.allergies;
+if (CONFIG.medication)          $("#medication").textContent = CONFIG.medication;
+
+/* --- Emergency contact reveal (privacy control) --- */
+$("#revealContactBtn").addEventListener("click", () => {
+  const t = $("#emContactText"), n = CONFIG.emergencyPhone.replace(/\s/g, "");
+  if (n) {
+    t.innerHTML = `Emergency contact: <b>${CONFIG.emergencyPhone}</b>`;
+    const call = $("#emCallLink"); call.href = "tel:" + n; call.hidden = false;
+    $("#revealContactBtn").textContent = "📞 Number revealed — tap call button";
+  } else {
+    t.innerHTML = "⚠️ No emergency number added yet. Nishant: set <b>CONFIG.emergencyPhone</b> in <code>js/script.js</code>.";
+  }
+});
+
+/* --- Socials (hero / contact mini + full grid) --- */
+const socialEntries = Object.values(CONFIG.socials);
+$("#heroSocials").innerHTML = socialEntries.slice(0,5)
+  .map(s => `<a href="${s.url}" target="_blank" rel="noopener" title="${s.label}" aria-label="${s.label}">${s.icon}</a>`).join("");
+$("#contactSocials").innerHTML = $("#heroSocials").innerHTML;
+$("#socialGrid").innerHTML = socialEntries.map(s =>
+  `<a class="social-card" href="${s.url}" target="_blank" rel="noopener">
+     <span class="ic">${s.icon}</span><span><strong>${s.label}</strong><small>${s.user}</small></span></a>`).join("");
+
+/* --- Rotating roles (typewriter) --- */
+const roles = ["Robotics Innovator","Inventor","Electronics Enthusiast","Robotics Instructor","AI Builder","IoT Explorer"];
+let ri = 0, ci = roles[0].length, deleting = false;
+(function type(){
+  const word = roles[ri];
+  $("#typed").textContent = word.slice(0, ci);
+  if (!deleting && ci === word.length) { deleting = true; return setTimeout(type, 1600); }
+  if (deleting && ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+  ci += deleting ? -1 : 1;
+  setTimeout(type, deleting ? 38 : 75);
+})();
+
+/* --- Reveal on scroll + counters + skill bars --- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("visible");
+  e.target.querySelectorAll(".count").forEach(runCounter);
+  e.target.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%");
+  io.unobserve(e.target);
+}), { threshold: 0.12 });
+document.querySelectorAll(".reveal, .hero").forEach(el => io.observe(el));
+function runCounter(el){
+  if (el.dataset.done) return; el.dataset.done = 1;
+  const target = +el.dataset.count; let n = 0;
+  const t = setInterval(() => { n++; el.textContent = n; if (n >= target) clearInterval(t); }, 55);
+}
+
+/* --- Projects: render + filter + modal --- */
+const grid = $("#projectGrid"), modal = $("#projectModal");
+function renderProjects(filter = "all"){
+  grid.innerHTML = window.PROJECTS
+    .filter(p => filter === "all" || p.category === filter)
+    .map((p, i) => `
+    <article class="project-card" data-idx="${window.PROJECTS.indexOf(p)}" tabindex="0" role="button" aria-label="View ${p.name}">
+      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <div class="pc-body">
+        <span class="pc-cat">${p.category}</span>
+        <h3>${p.name}</h3><p>${p.desc}</p>
+        <div class="pc-meta"><span class="pc-status">${p.status}</span><span class="pc-link">Details →</span></div>
+      </div>
+    </article>`).join("");
+  grid.querySelectorAll(".project-card").forEach(c => {
+    const open = () => openProject(+c.dataset.idx);
+    c.addEventListener("click", open);
+    c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+}
+function openProject(i){
+  const p = window.PROJECTS[i];
+  $("#modalImg").src = p.image; $("#modalImg").alt = p.name;
+  $("#modalTitle").textContent = p.name;
+  $("#modalDesc").textContent = p.desc;
+  $("#modalProblem").textContent = p.problem;
+  $("#modalMechanism").textContent = p.mechanism;
+  $("#modalResearch").textContent = p.research;
+  $("#modalTech").innerHTML = p.tech.map(t => `<span>${t}</span>`).join("");
+  $("#modalStatus").textContent = p.status;
+  const demo = $("#modalDemo");
+  demo.hidden = !p.demo; if (p.demo) demo.href = p.demo;
+  modal.showModal();
+}
+renderProjects();
+$("#filters").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  renderProjects(e.target.dataset.filter);
+});
+$("#modalClose").addEventListener("click", () => modal.close());
+modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+
+/* --- Gallery --- */
+$("#galleryGrid").innerHTML = window.GALLERY
+  .map(([src, label]) => `<img src="${src}" alt="${label}" loading="lazy" title="${label}">`).join("");
+
+/* --- Nav: mobile menu + shadow on scroll --- */
+$("#navToggle").addEventListener("click", () => {
+  const open = $("#navLinks").classList.toggle("open");
+  $("#navToggle").setAttribute("aria-expanded", open);
+});
+$("#navLinks").addEventListener("click", e => { if (e.target.tagName === "A") $("#navLinks").classList.remove("open"); });
+addEventListener("scroll", () => $("#topnav").classList.toggle("scrolled", scrollY > 30), { passive: true });
+
+/* --- Save contact (vCard download — handy after NFC tap) --- */
+$("#saveContactBtn").addEventListener("click", () => {
+  const vcf = ["BEGIN:VCARD","VERSION:3.0","FN:Nishant Shrestha",
+    "TITLE:Robotics Instructor & Innovator",
+    `EMAIL:${CONFIG.email}`,
+    "ADR:;;Rampur;Biratnagar;;;Nepal",
+    `URL:${CONFIG.socials.github.url}`,"END:VCARD"].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard" }));
+  a.download = "Nishant-Shrestha.vcf"; a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+/* --- Share --- */
+$("#shareBtn").addEventListener("click", async () => {
+  const data = { title: "Nishant Shrestha — Robotics Innovator", text: "NFC digital identity of Nishant Shrestha, Robotics Innovator from Biratnagar, Nepal", url: location.href };
+  if (navigator.share) { try { await navigator.share(data); } catch {} }
+  else { await navigator.clipboard.writeText(location.href); $("#shareBtn").textContent = "✅ Link copied!"; setTimeout(() => $("#shareBtn").textContent = "🔗 Share Profile", 2000); }
+});
+
+/* --- Contact form → mailto (no backend needed) --- */
+$("#contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const body = encodeURIComponent(`${f.get("message")}\n\n— ${f.get("name")}`);
+  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(f.get("subject"))}&body=${body}`;
+});
+
+$("#year").textContent = new Date().getFullYear();
